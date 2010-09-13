@@ -1,0 +1,70 @@
+h2. Invoking kshdb initially
+
+Calling _kshdb_ from the outside is probably the most straight-forward thing to do. For example:
+
+<pre>
+<code>
+$ kshdb /etc/init.d/networking status
+ksh93 Shell Debugger, release 0.01
+
+Copyright 2008 Rocky Bernstein
+This is free software, covered by the GNU General Public License, and you are
+welcome to change it and/or distribute copies of it under certain conditions.
+
+(/etc/init.d/networking:11):
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+kshdb<1> 
+</code>
+</pre>
+
+h2. Invoking from inside your program
+
+Running your program while the debugger is watching can cause the program being debugged to slow down. I've not used _kshdb_ enough to know how bad it is in practice. But I know for the bash version it is noticeable. 
+
+Another approach that gets around this feature is to load the debugger just before you need it by modifying your source code to include a call to the debugger. Let's say kshdb is installed in <code>/usr/local/share/kshdb</code>. Then first you pull in the debugger routines like this:
+
+<pre>
+<code>
+  . /usr/local/share/kshdb/dbg-trace.sh 
+</code>
+</pre>
+
+Sourcing the routines does not cause any significant slowdown in the running of the program, although that one file will pull in a number of other debugger files. Debugger routines start with <code>_Dbg_</code> so you should avoid using in your code for own variables. One of the important functions that <code>dbg-trace.sh</code> defines is <code>_Dbg_debugger</code>
+
+So sometime later at the place where you you call the debugger just add a command to call it like this:
+
+<pre>
+<code>
+  _Dbg_debugger
+</code>
+</pre>
+
+Like any other shell command you can put this inside a conditional command which might test various specific conditions under which you might want to enter the debugger.
+
+h2. Invoking from an interrupt handler
+
+<pre>
+<code>
+  trap '_Dbg_debugger' USR1;
+  . /usr/local/share/kshdb/dbg-trace.sh 
+</code>
+</pre>  
+
+Debugging doesn't slow the program down until you run <code>_Dbg_debugger</code> which installs a <code>trap DEBUG</code> hook.
+
+The above makes sense only you have access to a tty where you can then give interactive commands and see the results. There is a debugger command "set inferior tty" which allows you to specify a tty for debugger input output. (The bash debugger has a command to allow you redirect output to a file, but I haven't ported that over.)
+
+If you want to run a one-shot list of debugger commands, create a file with debugger commands and then specify that as option -x in  dbg-trace.sh. For example, in file _mykshdb.cmds_ put:
+
+<pre>
+ list
+ where
+ continue # or perhaps "quit" or "kill"
+</pre>
+
+And then the source _dbg-trace_ as was done above.
+<pre>
+<code>
+   . /usr/local/share/kshdb/dbg-trace.sh -x mykshdb.cmds
+</code>
+</pre>
