@@ -1,7 +1,10 @@
 Welcome to the kshdb wiki!
 
-Sorry there's not much here right now. Actually, demand for the
-debugger has been a bit weak, so maybe this is okay. (On the other hand, I suppose there may be this chicken-and-egg thing.)
+Sorry there's not much here right now:
+
+* [[Using kshdb]]
+
+Actually, demand for the debugger has been a bit weak, so maybe this is okay. (On the other hand, I suppose there may be this chicken-and-egg thing.)
 
 Check "sourceforge.net":http://sourceforge.net/project/showfiles.php?group_id=61395&package_id=296758 for the last-released tarball.
 
