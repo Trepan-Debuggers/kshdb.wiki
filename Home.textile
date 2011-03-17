@@ -14,8 +14,7 @@ There are a number of features in bashdb that should be in kshdb. As need arises
 
 h3. Thanks
 
-Thanks to David Korn for the adding necessary support to ksh
-needed to get this off the ground and make debugging possible.
+Thanks to David Korn for the adding necessary support to _ksh_ needed to get this off the ground and make debugging possible.
 
 Thanks to Kate Ward, Stéphane Chazelas for programs used in conjunction with kshdb.
 
