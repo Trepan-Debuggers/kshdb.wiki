@@ -50,12 +50,12 @@ If an integration test fails, you may get something like this:
 
     $ make test
     make  check-common.sh
-    make[1]: Entering directory `/src/external-vcs/github/kshdb/test/integration'
+    make[1]: Entering directory `kshdb/test/integration'
     make[1]: `check-common.sh' is up to date.
-    make[1]: Leaving directory `/src/external-vcs/github/kshdb/test/integration'
+    make[1]: Leaving directory `kshdb/test/integration'
     make  check-TESTS
-    make[1]: Entering directory `/src/external-vcs/github/kshdb/test/integration
-    make[2]: Entering directory `/src/external-vcs/github/kshdb/test/integration
+    make[1]: Entering directory `kshdb/test/integration
+    make[2]: Entering directory `kshdb/test/integration
     PASS: test-break
     FAIL: test-bug-args
     ...
