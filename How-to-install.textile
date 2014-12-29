@@ -3,11 +3,13 @@ To get the code, install git and run in a _ksh_ shell:
 ```console
   git-clone git://github.com/rocky/kshdb.git
   cd kshdb
-  ./autogen.sh  # Add configure options. See ./configure --help 
+  ksh ./autogen.sh  # optional configure options go here. See ./configure --help 
 ```
 
-If you've got a suitable ksh93t installed, then
+If you've got a suitable ksh93v installed, then
   make && make test
+
+See the section below on what to do if a test fails see [[Working with tests]].
 
 To try on a real program such as perhaps /etc/profile:
 
@@ -26,4 +28,6 @@ and uninstall with:
 ```
 
 See INSTALL in the repositiory for generic configure installation instructions.
+
+
 
