@@ -89,11 +89,15 @@ The above shows that file *bug-args* failed (among others). You can run that tes
      (bug-args.sh:4):
      shift 2
 
-The above gives `diff -u` output between expeced results *kshdb/test/data/bug-args.right* and the actual output when run *kshdb/test/integration/bug-args.check*. If you prefer you can use your own file comparitor routine to compare these files. Going with the diff output above though, we see that there were some expected lines that we didn't get. Namely: 
+The above gives `diff -u` output between expeced results *kshdb/test/data/bug-args.right* and the actual output when run *kshdb/test/integration/bug-args.check*. If you prefer you can use your own file comparitor routine to compare these files since they stay in the filesystem when there is an error. Going with the diff output above though, we see that there were some expected lines that we didn't get. Namely: 
    
     0
     
-and a blank the blank line after "+print 5". Diff output adds a "+" to lines that are added and a "-" to lines that were deleted and "!" to lines that were modified. The output above may be a little confusing because the program output also has a "+" in column 1, but in the diff output everything is shifted over by one column so you will see " +" or " +step2" where the actual ouput was "+" or "+step2". 
+and a blank the blank line after "+print 5". And this is the bug here, the *print* routine is not printing
+
+Diff output adds a "+" to lines that are added and a "-" to lines that were deleted and "!" to lines that were modified. If there was no change there is a space.
+
+The output above may be a little confusing because the program output also has a "+" in column 1. Again, the diff output everything is shifted over by one column so you will see " +" or " +step2" where the actual ouput was "+" or "+step2" without the leading space.
 
 
 
